@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Privacy Policy — Sapphire</title>
+    <meta name="description" content="Privacy Policy for Project Sapphire software and commercial licensing." />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="index.html">
+          <span class="logo-mark" aria-hidden="true">S</span>
+          <span>Sapphire</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span aria-hidden="true">☰</span>
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="privacy.html" aria-current="page">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="refund.html">Refunds</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container prose">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 23, 2026</p>
+
+      <p>
+        Project Sapphire ("Sapphire", "we", "us") is built around a strict
+        <strong>Zero Data Retention</strong> architecture. This Privacy Policy explains what
+        limited data we collect when you purchase a commercial license or contact us, and confirms
+        what the Sapphire software binary does <em>not</em> collect.
+      </p>
+
+      <h2>1. Data Collected by the Sapphire Gateway Binary (None)</h2>
+      <p>
+        The Sapphire binary runs entirely within your own local environment, VPC, or Kubernetes
+        cluster:
+      </p>
+      <ul>
+        <li>
+          <strong>Zero Telemetry &amp; Zero Phone-Home:</strong> Sapphire does not send usage
+          metrics, prompts, MCP payloads, or license check-ins to our servers. Commercial licenses
+          are verified offline using an embedded Ed25519 public key.
+        </li>
+        <li>
+          <strong>In-Memory Inspection Only:</strong> Sensitive values detected by the DLP engine
+          are redacted in memory and are never written to audit logs or external services by
+          Sapphire.
+        </li>
+      </ul>
+
+      <h2>2. Data Collected During License Purchase</h2>
+      <p>
+        When you purchase a Team / Pro or Enterprise license, payments and global tax compliance are
+        processed by our Merchant of Record (<strong>Dodo Payments</strong> or
+        <strong>Paddle</strong>). We receive only the minimal fulfillment details needed to issue
+        and deliver your license key:
+      </p>
+      <ul>
+        <li>Your email address and name (used to sign the license token and deliver it via email)</li>
+        <li>Subscription tier, issuance date, and expiration date</li>
+      </ul>
+      <p>
+        We never see or store your credit card numbers or banking credentials. Payment details are
+        handled exclusively by our Merchant of Record under their respective privacy and PCI-DSS
+        policies.
+      </p>
+
+      <h2>3. Sub-Processors</h2>
+      <ul>
+        <li><strong>Dodo Payments / Paddle</strong> — Payment processing, invoicing, and tax compliance (Merchant of Record)</li>
+        <li><strong>Resend</strong> — Transactional email delivery of your signed license key</li>
+        <li><strong>Fly.io</strong> — Hosting of our automated webhook license minting service</li>
+      </ul>
+
+      <h2>4. Data Retention &amp; Deletion Requests</h2>
+      <p>
+        We retain license issuance records (customer email, tier, and validity window) only for as
+        long as necessary to provide license support, renewals, and accounting compliance. To
+        request access to or deletion of your billing contact record, email
+        <a href="mailto:dsouzadyn@gmail.com">dsouzadyn@gmail.com</a>.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Questions about this Privacy Policy may be sent to
+        <a href="mailto:dsouzadyn@gmail.com">dsouzadyn@gmail.com</a>.
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Project Sapphire. Open-source core under Apache 2.0.</p>
+        <nav class="footer-links" aria-label="Legal and contact">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="refund.html">Refund Policy</a>
+          <a href="mailto:dsouzadyn@gmail.com">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

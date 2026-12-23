@@ -1,0 +1,39 @@
+run:
+  timeout: 5m
+  tests: true
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    - govet
+    - errcheck
+    - staticcheck
+    - unused
+    - ineffassign
+    - gosec
+    - gofmt
+    - misspell
+    - unconvert
+    - prealloc
+
+linters-settings:
+  govet:
+    enable-all: true
+    disable:
+      - fieldalignment
+  gosec:
+    excludes:
+      - G101 # Rule false positives on test dummy keys
+      - G115 # Safe integer conversions in byte lengths
+  misspell:
+    locale: US
+
+issues:
+  exclude-dirs:
+    - keys
+    - bin
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - gosec
+        - errcheck

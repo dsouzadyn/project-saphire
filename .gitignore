@@ -1,0 +1,7 @@
+bin/
+keys/
+.private/
+*.log
+*.jsonl
+*.tmp
+.DS_Store

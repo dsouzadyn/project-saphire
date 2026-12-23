@@ -1,0 +1,30 @@
+services:
+  sapphire:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sapphire:latest
+    container_name: sapphire-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - LOG_LEVEL=info
+    command:
+      - "serve"
+      - "--listen"
+      - ":8080"
+      - "--upstream"
+      - "http://mcp-upstream:9090"
+      - "--config"
+      - "/app/configs/sapphire.yaml"
+    depends_on:
+      - mcp-upstream
+    restart: unless-stopped
+
+  # Mock upstream MCP server for local testing
+  mcp-upstream:
+    image: python:3.11-alpine
+    container_name: mcp-upstream
+    ports:
+      - "9090:9090"
+    command: python3 -m http.server 9090

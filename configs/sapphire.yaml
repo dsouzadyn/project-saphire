@@ -1,0 +1,63 @@
+version: "1.0"
+
+policy:
+  default_effect: "ALLOW"
+  strict_mode: false
+  global_max_argument_bytes: 1048576 # 1MB limit
+
+  tools:
+    # Restrict destructive DB queries
+    execute_sql:
+      allowed_roles:
+        - "dba"
+        - "senior-engineer"
+      denied_roles:
+        - "guest"
+        - "contractor"
+      require_sanitize: true
+      max_argument_bytes: 65536
+      forbidden_arguments:
+        - "DROP TABLE"
+        - "TRUNCATE"
+        - "GRANT ALL"
+
+    # Shell execution is tightly gated
+    execute_command:
+      allowed_roles:
+        - "sre"
+      forbidden_arguments:
+        - "rm -rf"
+        - "mkfs"
+        - "shutdown"
+
+    # Reading logs allowed for all engineering roles, but DLP redaction enforced
+    fetch_logs:
+      allowed_roles:
+        - "engineer"
+        - "dba"
+        - "sre"
+        - "analyst"
+      require_sanitize: true
+
+session:
+  max_calls_per_session: 500
+  max_tokens_per_session: 250000
+  loop_window: 10s
+  loop_max_repetition: 4
+
+dlp:
+  # Disable specific built-in rules by ID if needed (e.g., "PII-002" to allow email addresses)
+  disabled_rules: []
+  # Pro / Enterprise: custom regex rules
+  # custom_rules:
+  #   - id: "CUST-001"
+  #     name: "Internal Account ID"
+  #     direction: "OUTBOUND"
+  #     category: "PII"
+  #     severity: "HIGH"
+  #     pattern: "\\bACCT-[0-9]{8}\\b"
+
+audit:
+  output_path: "stderr"
+  # Enterprise: enable SHA-256 hash chaining (verify offline with `sapphire verify-audit`)
+  tamper_proof: false
