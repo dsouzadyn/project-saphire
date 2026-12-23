@@ -7,6 +7,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Latency](https://img.shields.io/badge/DLP_Overhead-~14%CE%BCs-brightgreen.svg)](#benchmarks)
 [![Zero Data Retention](https://img.shields.io/badge/Privacy-Zero_Data_Retention-success.svg)](#core-security-invariants)
+[![Website](https://img.shields.io/badge/Web-runsapphire.com-1D4ED8.svg)](https://runsapphire.com)
 
 <br />
 
