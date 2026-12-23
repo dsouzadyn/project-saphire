@@ -3,23 +3,39 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark light" />
-    <title>Sapphire — Security &amp; DLP Gateway for MCP</title>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpolygon points='14,2 25,10 20,26 8,26 3,10' fill='%231D4ED8'/%3E%3Cpolygon points='14,2 25,10 14,13' fill='%2360A5FA'/%3E%3C/svg%3E" />
+    <title>Sapphire — Inline Security &amp; DLP Gateway for MCP</title>
     <meta
       name="description"
-      content="Inline Go security and Data Loss Prevention (DLP) proxy for the Model Context Protocol (MCP). ~14µs overhead, zero data retention, RBAC, and SHA-256 hash-chained audit logs."
+      content="Sub-millisecond Go reverse proxy for the Model Context Protocol (MCP). In-memory secret and PII redaction, per-tool RBAC, injection blocking, and SHA-256 hash-chained audit trails."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="site.js"></script>
   </head>
   <body>
+    <div class="page-bg" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
       <div class="header-inner">
         <a class="site-logo" href="index.html">
-          <span class="logo-mark" aria-hidden="true">S</span>
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <polygon points="14,2 25,10 20,26 8,26 3,10" fill="#1D4ED8" />
+            <polygon points="14,2 25,10 14,13" fill="#60A5FA" />
+            <polygon points="14,2 3,10 14,13" fill="#3B82F6" />
+            <polygon points="14,13 25,10 20,26" fill="#1E40AF" />
+            <polygon points="14,13 3,10 8,26" fill="#2563EB" />
+            <polygon points="14,13 20,26 8,26" fill="#1E3A8A" />
+          </svg>
           <span>Sapphire</span>
+          <span class="logo-version">v1.1.0</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -30,15 +46,15 @@
             popovertargetaction="toggle"
             aria-controls="site-menu"
           >
-            <span aria-hidden="true">☰</span>
+            <span aria-hidden="true">≡</span>
             <span>Menu</span>
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="index.html" aria-current="page">Overview</a></li>
-            <li><a href="#features">Security</a></li>
-            <li><a href="#rules">DLP Rules</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#rules">Rules</a></li>
             <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li>
               <a
                 href="https://github.com/dsouzadyn/project-saphire"
@@ -56,193 +72,284 @@
     <main id="main">
       <section class="hero">
         <div class="container">
-          <span class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            v1.1.0 Released • Apache 2.0 Core + Offline Enterprise Licensing
-          </span>
+          <div class="hero-top">
+            <div>
+              <span class="kicker">MCP Security &amp; DLP Gateway</span>
+              <h1>
+                Stop AI agents from leaking <em>production</em> secrets.
+              </h1>
+            </div>
 
-          <h1>Stop AI Agents From Leaking Secrets Over MCP</h1>
+            <div class="hero-aside">
+              <p class="hero-sub">
+                A single Go binary sitting inline between Claude, Cursor, or custom agents and your
+                MCP servers. Redacts credentials in memory in ~14 µs, blocks destructive tool calls,
+                and writes tamper-evident audit logs.
+              </p>
 
-          <p class="hero-sub">
-            Sapphire is an inline Go security &amp; DLP reverse proxy for the Model Context
-            Protocol (MCP). Redact AWS keys, API tokens, and PII in-memory, block prompt injections
-            and destructive SQL, and ship tamper-evident audit logs to your SIEM.
-          </p>
+              <div class="hero-actions">
+                <a
+                  class="btn btn-primary"
+                  data-dodo-pro
+                  href="mailto:dsouzadyn@gmail.com?subject=Sapphire%20Team%20%2F%20Pro%20License%20(%24199%2Fmo)"
+                  >Get Team / Pro — $199/mo</a
+                >
+                <a
+                  class="btn btn-ghost"
+                  href="https://github.com/dsouzadyn/project-saphire/releases/tag/v1.1.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Download Free</a
+                >
+              </div>
 
-          <div class="cta-row">
-            <a
-              class="btn btn-primary"
-              data-dodo-pro
-              href="mailto:dsouzadyn@gmail.com?subject=Sapphire%20Team%20%2F%20Pro%20License%20(%24199%2Fmo)"
-              >Get Team / Pro — $199/mo</a
-            >
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/dsouzadyn/project-saphire/releases/tag/v1.1.0"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Install Free (v1.1.0)</a
-            >
-            <a
-              class="btn btn-secondary"
-              href="mailto:dsouzadyn@gmail.com?subject=Sapphire%2030-Day%20Security%20Pilot"
-              >Book 30-Day Pilot</a
-            >
+              <div class="install-bar">
+                <code><span class="install-prompt">$</span>curl -fsSL https://raw.githubusercontent.com/dsouzadyn/project-saphire/main/install.sh | sh</code>
+                <button
+                  class="copy-btn"
+                  type="button"
+                  data-copy-install="curl -fsSL https://raw.githubusercontent.com/dsouzadyn/project-saphire/main/install.sh | sh"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="install-box">
-            <code>curl -fsSL https://raw.githubusercontent.com/dsouzadyn/project-saphire/main/install.sh | sh</code>
-            <button
-              class="copy-btn"
-              type="button"
-              data-copy-install="curl -fsSL https://raw.githubusercontent.com/dsouzadyn/project-saphire/main/install.sh | sh"
-            >
-              Copy
-            </button>
+          <div class="showcase">
+            <div class="showcase-stage">
+              <img
+                src="demo.gif"
+                width="960"
+                height="560"
+                fetchpriority="high"
+                alt="Live Sapphire terminal capture showing outbound redaction of an internal IP, AWS key, Slack token, and SSN from a Postgres MCP response, inbound blocking of DROP TABLE and prompt injection calls, and offline SHA-256 audit chain verification."
+              />
+            </div>
+
+            <div class="showcase-rail">
+              <div class="rail-step">
+                <span class="rail-num">01</span>
+                <div>
+                  <strong>In-memory redaction</strong>
+                  <span>AWS keys, Slack &amp; Bearer tokens, SSNs, and RFC1918 IPs masked before reaching the LLM.</span>
+                </div>
+              </div>
+              <div class="rail-step">
+                <span class="rail-num">02</span>
+                <div>
+                  <strong>Policy &amp; injection blocking</strong>
+                  <span>Per-tool RBAC, forbidden SQL/shell args, and prompt injection rejected with JSON-RPC errors.</span>
+                </div>
+              </div>
+              <div class="rail-step">
+                <span class="rail-num">03</span>
+                <div>
+                  <strong>Offline audit verification</strong>
+                  <span>Verify SHA-256 hash-chained JSONL logs anytime via <code>sapphire verify-audit</code>.</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <figure class="demo-frame">
-            <img
-              src="demo.gif"
-              width="960"
-              height="560"
-              fetchpriority="high"
-              alt="Terminal demo showing Sapphire redacting an internal IP, AWS key, Slack token, and SSN from a Postgres MCP response, blocking DROP TABLE and prompt injection tool calls, and verifying a SHA-256 hash-chained audit log."
-            />
-          </figure>
-          <p class="demo-caption">
-            Real output from <code>./scripts/demo.sh</code> — inspect &amp; reproduce locally in 5
-            seconds.
-          </p>
-
-          <div class="metrics" aria-label="Key security and performance metrics">
-            <div class="metric-card">
-              <span class="metric-val">~13.9 µs</span>
-              <span class="metric-label">Outbound DLP + redaction (Apple M4)</span>
+          <div class="spec-strip" aria-label="Measured performance and security specifications">
+            <div class="spec-cell">
+              <span class="spec-value">8.2 µs</span>
+              <span class="spec-label">Inbound JSON-RPC scan (Apple M4)</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-val">0 bytes</span>
-              <span class="metric-label">Payloads or secrets retained on disk</span>
+            <div class="spec-cell">
+              <span class="spec-value">13.9 µs</span>
+              <span class="spec-label">Outbound scan + byte-span redaction</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-val">Fail-Closed</span>
-              <span class="metric-label">Blocks traffic on fatal scanner errors</span>
+            <div class="spec-cell">
+              <span class="spec-value">0 bytes</span>
+              <span class="spec-label">Payloads or matched secrets retained</span>
             </div>
-            <div class="metric-card">
-              <span class="metric-val">Ed25519</span>
-              <span class="metric-label">Air-gapped offline license verification</span>
+            <div class="spec-cell">
+              <span class="spec-value">Ed25519</span>
+              <span class="spec-label">Air-gapped offline license verification</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="features" class="section">
+      <section id="architecture" class="section">
         <div class="container">
-          <div class="section-header">
-            <h2>Unblock Claude Code, Cursor &amp; Internal Agents for InfoSec</h2>
+          <div class="section-head">
+            <div>
+              <span class="section-num">01 / Architecture</span>
+              <h2>Drop inline in three minutes. Zero agent changes.</h2>
+            </div>
             <p>
-              Drop a single compiled Go binary in front of local <code>stdio</code> servers or
-              centralized Kubernetes <code>HTTP/SSE</code> MCP microservices.
+              Wrap local <code>stdio</code> MCP servers inside Claude Desktop or Cursor, or run
+              <code>sapphire serve</code> as a centralized HTTP/SSE reverse proxy in Docker and
+              Kubernetes. Fail-closed on fatal scanner errors by default.
             </p>
           </div>
 
-          <div class="card-grid">
-            <article class="card">
-              <h3>In-Memory Secret &amp; PII Redaction</h3>
-              <p>
-                Intercepts outbound MCP tool results and masks AWS keys, Slack &amp; GitHub tokens,
-                Bearer tokens, private keys, SSNs, and private IPs before they reach third-party
-                LLMs. Toggle built-in rules or add custom YAML regex patterns.
-              </p>
-            </article>
+          <div class="bento">
+            <div class="bento-panel">
+              <div>
+                <span class="panel-tag">Inline Proxy Pipeline</span>
+                <h3>Inspect every JSON-RPC 2.0 frame in both directions</h3>
+                <p>
+                  Sapphire enforces RBAC, session call/token budgets, and sliding-window loop
+                  detection inbound—then scrubs secrets and PII outbound before the model ever sees
+                  a database row.
+                </p>
+              </div>
 
-            <article class="card">
-              <h3>Tool-Level RBAC &amp; Injection Blocking</h3>
-              <p>
-                Enforce role allow/deny lists per tool, cap argument sizes, block forbidden patterns
-                like <code>DROP TABLE</code> or <code>rm -rf</code>, and stop inbound prompt
-                injection &amp; path traversal attacks with JSON-RPC error codes.
-              </p>
-            </article>
+              <div class="flow-diagram" aria-label="Sapphire inline MCP proxy flow">
+                <div class="flow-node">
+                  <span class="flow-node-title">AI Agent / Client</span>
+                  <span class="flow-node-meta">Claude Code · Cursor · LangChain</span>
+                </div>
+                <div class="flow-arrow">↓ inbound tools/call &nbsp;|&nbsp; ↑ sanitized result</div>
+                <div class="flow-node gateway">
+                  <span class="flow-node-title">Sapphire Gateway</span>
+                  <span class="flow-node-meta">RBAC · Loop Breaker · DLP · Hash Chain</span>
+                </div>
+                <div class="flow-arrow">↓ verified call &nbsp;|&nbsp; ↑ raw upstream rows</div>
+                <div class="flow-node">
+                  <span class="flow-node-title">Internal MCP Server</span>
+                  <span class="flow-node-meta">Postgres · GitHub · Logs · Internal APIs</span>
+                </div>
+              </div>
 
-            <article class="card">
-              <h3>Loop Breaker &amp; Session Budgets</h3>
-              <p>
-                Protect databases and LLM spend from runaway agent loops with per-session call and
-                token budgets plus sliding-window repetition detection.
-              </p>
-            </article>
+              <div class="invariant-grid">
+                <div class="invariant-item">
+                  <strong>Fail-closed by default</strong>
+                  <span>Fatal scanner errors return a JSON-RPC error instead of passing raw traffic.</span>
+                </div>
+                <div class="invariant-item">
+                  <strong>Safe identity headers</strong>
+                  <span><code>X-Agent-Roles</code> is ignored unless <code>--trust-headers</code> is explicitly set.</span>
+                </div>
+                <div class="invariant-item">
+                  <strong>Loop &amp; budget breaker</strong>
+                  <span>Stops runaway recursive tool calls with sliding-window repetition limits.</span>
+                </div>
+                <div class="invariant-item">
+                  <strong>Zero data retention</strong>
+                  <span>Matched secrets are tagged <code>json:"-"</code> and never written to disk or SIEM.</span>
+                </div>
+              </div>
+            </div>
 
-            <article class="card">
-              <h3>Tamper-Proof SHA-256 Audit Logs</h3>
-              <p>
-                Stream structured JSON-lines to local files or async batched SIEM webhooks (Datadog,
-                Splunk). Enable SHA-256 hash chaining and verify log integrity offline anytime via
-                <code>sapphire verify-audit</code>.
-              </p>
-            </article>
+            <div class="bento-col">
+              <div class="bento-panel">
+                <div>
+                  <span class="panel-tag">Declarative Policy</span>
+                  <h3>One YAML file for RBAC, custom DLP &amp; SIEM</h3>
+                </div>
+
+                <div class="code-window">
+                  <div class="code-bar">
+                    <span>sapphire.yaml</span>
+                    <span>YAML</span>
+                  </div>
+                  <pre><code><span class="tok-k">policy</span>:
+  <span class="tok-k">tools</span>:
+    <span class="tok-k">execute_sql</span>:
+      <span class="tok-k">allowed_roles</span>: [<span class="tok-s">"dba"</span>, <span class="tok-s">"senior-engineer"</span>]
+      <span class="tok-k">forbidden_arguments</span>: [<span class="tok-s">"DROP TABLE"</span>, <span class="tok-s">"TRUNCATE"</span>]
+<span class="tok-k">dlp</span>:
+  <span class="tok-k">disabled_rules</span>: [<span class="tok-s">"PII-002"</span>]  <span class="tok-c"># allow emails if needed</span>
+  <span class="tok-k">custom_rules</span>:
+    - <span class="tok-k">id</span>: <span class="tok-s">"ACCT-01"</span>
+      <span class="tok-k">pattern</span>: <span class="tok-s">"\\bACCT-[0-9]{8}\\b"</span>
+<span class="tok-k">audit</span>:
+  <span class="tok-k">tamper_proof</span>: <span class="tok-w">true</span></code></pre>
+                </div>
+              </div>
+
+              <div class="bento-panel">
+                <div>
+                  <span class="panel-tag">Tamper-Evident Audit</span>
+                  <h3>Cryptographic proof your logs weren't edited</h3>
+                </div>
+
+                <div class="code-window">
+                  <div class="code-bar">
+                    <span>terminal</span>
+                    <span>SHA-256 Chain</span>
+                  </div>
+                  <pre><code>$ sapphire verify-audit /var/log/sapphire.jsonl
+<span class="tok-s">OK: verified 1,482 tamper-proof audit records</span>
+
+$ sed 's/"DENY"/"ALLOW"/' sapphire.jsonl &gt; edited.jsonl
+$ sapphire verify-audit edited.jsonl
+<span class="tok-e">AUDIT VERIFICATION FAILED:</span> <span class="tok-w">record 2: hash mismatch</span></code></pre>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="rules" class="section">
         <div class="container">
-          <div class="section-header">
-            <h2>Built-In DLP &amp; Injection Detection</h2>
+          <div class="section-head">
+            <div>
+              <span class="section-num">02 / Detection Engine</span>
+              <h2>Built-in DLP &amp; injection rules out of the box.</h2>
+            </div>
             <p>
-              Zero-retention inspection in-memory — matched secrets are never serialized to logs.
+              Every rule is pre-compiled at startup. Toggle individual built-ins via
+              <code>dlp.disabled_rules</code> or add organization-specific inbound/outbound regex
+              patterns on Team and Enterprise plans.
             </p>
           </div>
 
           <div tabindex="0" role="region" aria-labelledby="dlp-caption" class="table-wrapper">
             <table class="data-table dlp-table">
               <caption id="dlp-caption">
-                Sapphire built-in inbound and outbound inspection rules
+                Built-in inspection rules — zero matched secrets serialized to disk
               </caption>
               <thead>
                 <tr>
                   <th scope="col">Category</th>
                   <th scope="col">Rule IDs</th>
                   <th scope="col">Detects</th>
-                  <th scope="col">Action</th>
+                  <th scope="col">Enforcement</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <th scope="row">Cloud Secrets</th>
-                  <td><code>SEC-001</code>, <code>SEC-004</code></td>
-                  <td>AWS Access Keys (<code>AKIA...</code>), <code>aws_secret_access_key</code></td>
-                  <td>Masked to <code>[REDACTED_CLOUD_SECRET]</code></td>
+                  <td><code>SEC-001</code> <code>SEC-004</code></td>
+                  <td>AWS Access Keys (<code>AKIA...</code>, <code>ASIA...</code>), <code>aws_secret_access_key</code></td>
+                  <td><span class="pill-action pill-mask">MASK</span> <code>[REDACTED_CLOUD_SECRET]</code></td>
                 </tr>
                 <tr>
                   <th scope="row">API Keys &amp; Tokens</th>
-                  <td><code>SEC-002</code>, <code>SEC-005</code>, <code>SEC-006</code></td>
-                  <td>GitHub PATs (<code>ghp_...</code>), Slack tokens, HTTP <code>Bearer</code> tokens</td>
-                  <td>Masked to <code>[REDACTED_API_KEY]</code></td>
+                  <td><code>SEC-002</code> <code>SEC-005</code> <code>SEC-006</code></td>
+                  <td>GitHub PATs (<code>ghp_...</code>), Slack tokens (<code>xoxb-...</code>), HTTP <code>Bearer</code> tokens</td>
+                  <td><span class="pill-action pill-mask">MASK</span> <code>[REDACTED_API_KEY]</code></td>
                 </tr>
                 <tr>
                   <th scope="row">Private Keys</th>
                   <td><code>SEC-003</code></td>
                   <td>RSA, OpenSSH, EC, DSA, and PGP private key headers</td>
-                  <td>Masked to <code>[REDACTED_PRIVATE_KEY]</code></td>
+                  <td><span class="pill-action pill-mask">MASK</span> <code>[REDACTED_PRIVATE_KEY]</code></td>
                 </tr>
                 <tr>
                   <th scope="row">PII</th>
-                  <td><code>PII-001</code>, <code>PII-002</code></td>
+                  <td><code>PII-001</code> <code>PII-002</code></td>
                   <td>US Social Security Numbers and toggleable Email addresses</td>
-                  <td>Masked to <code>[REDACTED_PII]</code></td>
+                  <td><span class="pill-action pill-mask">MASK</span> <code>[REDACTED_PII]</code></td>
                 </tr>
                 <tr>
                   <th scope="row">Internal Infra</th>
                   <td><code>NET-001</code></td>
-                  <td>RFC1918 private IPs (<code>10.x</code>, <code>192.168.x</code>, <code>172.16-31.x</code>)</td>
-                  <td>Masked to <code>[REDACTED_INTERNAL_CREDENTIAL]</code></td>
+                  <td>RFC1918 Private IPs (<code>10.x</code>, <code>192.168.x</code>, <code>172.16-31.x</code>)</td>
+                  <td><span class="pill-action pill-mask">MASK</span> <code>[REDACTED_INTERNAL_CREDENTIAL]</code></td>
                 </tr>
                 <tr>
                   <th scope="row">Inbound Injections</th>
                   <td><code>INJ-001</code>–<code>INJ-003</code></td>
-                  <td>Prompt injection overrides, shell chaining, path traversal (<code>../../</code>)</td>
-                  <td>Blocked with JSON-RPC <code>-32002</code></td>
+                  <td>Prompt override strings, shell command chaining, path traversal (<code>../../</code>)</td>
+                  <td><span class="pill-action pill-block">BLOCK</span> JSON-RPC <code>-32002</code></td>
                 </tr>
               </tbody>
             </table>
@@ -252,57 +359,65 @@
 
       <section id="pricing" class="section">
         <div class="container">
-          <div class="section-header">
-            <h2>Simple, Transparent Licensing</h2>
+          <div class="section-head">
+            <div>
+              <span class="section-num">03 / Licensing</span>
+              <h2>Open-source core. Air-gapped commercial tiers.</h2>
+            </div>
             <p>
-              Start free with the Apache 2.0 core. Upgrade for unlimited HTTP/SSE cluster gateways,
-              custom DLP rules, SIEM export, and tamper-evident compliance logs. Licenses are
-              cryptographically signed with Ed25519 — zero phone-home required.
+              Use the Apache 2.0 core locally forever. Upgrade for unlimited HTTP/SSE cluster
+              concurrency, custom YAML DLP rules, SIEM export, and tamper-proof compliance logs—all
+              verified offline via Ed25519.
             </p>
           </div>
 
           <div class="pricing-grid">
             <article class="price-card">
-              <span class="tier-badge">Open Source</span>
-              <h3>Community</h3>
-              <p class="price-amount">$0 <span>/ forever</span></p>
+              <div class="price-top">
+                <h3>Community</h3>
+                <span class="price-tier">Apache 2.0</span>
+              </div>
+              <p class="price-figure">$0 <span class="price-unit">/ forever</span></p>
               <p class="price-desc">
-                For individual developers securing local Claude Desktop &amp; Cursor MCP servers.
+                For individual engineers protecting local Claude Desktop &amp; Cursor MCP tools.
               </p>
+              <hr class="price-divider" />
               <ul class="price-list">
                 <li>Local <code>stdio</code> subprocess proxy</li>
                 <li>Built-in DLP &amp; injection scanner + rule toggles</li>
                 <li>Per-tool RBAC, budgets &amp; loop breaker</li>
                 <li>Local JSON-lines audit logs</li>
-                <li>HTTP/SSE evaluation mode (5 concurrent SSE sessions)</li>
+                <li>HTTP/SSE evaluation (5 concurrent SSE sessions)</li>
               </ul>
               <a
-                class="btn btn-secondary"
+                class="btn btn-ghost"
                 href="https://github.com/dsouzadyn/project-saphire/releases/tag/v1.1.0"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Download Free</a
+                >Download v1.1.0</a
               >
             </article>
 
             <article class="price-card featured">
-              <span class="tier-badge">Most Popular</span>
-              <h3>Team / Pro</h3>
-              <p class="price-amount">$199 <span>/ month</span></p>
+              <div class="price-top">
+                <h3>Team / Pro</h3>
+                <span class="price-tier">Self-Serve</span>
+              </div>
+              <p class="price-figure">$199 <span class="price-unit">/ month</span></p>
               <p class="price-desc">
-                For engineering &amp; platform teams deploying shared MCP gateways in Docker or
-                Kubernetes.
+                For platform teams running shared MCP gateways across Docker or Kubernetes.
               </p>
+              <hr class="price-divider" />
               <ul class="price-list">
                 <li>Everything in Community</li>
-                <li>Unlimited HTTP/SSE gateway concurrency</li>
+                <li>Unlimited HTTP/SSE cluster gateway concurrency</li>
                 <li>Custom YAML inbound &amp; outbound regex DLP rules</li>
                 <li>Batched async SIEM export (Datadog, Splunk, HTTP)</li>
-                <li>Offline Ed25519 license key delivered instantly by email</li>
+                <li>Instant offline Ed25519 license key by email</li>
                 <li>Priority email support</li>
               </ul>
               <a
-                class="btn btn-primary"
+                class="btn btn-sapphire"
                 data-dodo-pro
                 href="mailto:dsouzadyn@gmail.com?subject=Sapphire%20Team%20%2F%20Pro%20License%20(%24199%2Fmo)"
                 >Subscribe — $199/mo</a
@@ -310,24 +425,26 @@
             </article>
 
             <article class="price-card">
-              <span class="tier-badge">Compliance &amp; SLA</span>
-              <h3>Enterprise</h3>
-              <p class="price-amount">$1,999 <span>/ month</span></p>
+              <div class="price-top">
+                <h3>Enterprise</h3>
+                <span class="price-tier">Annual Invoice</span>
+              </div>
+              <p class="price-figure">$1,999 <span class="price-unit">/ month</span></p>
               <p class="price-desc">
-                Billed annually via invoice/wire for security teams with SOC 2 &amp; EU AI Act
-                requirements.
+                For security &amp; compliance teams rolling out MCP under SOC 2 or EU AI Act.
               </p>
+              <hr class="price-divider" />
               <ul class="price-list">
                 <li>Everything in Team / Pro</li>
                 <li>SHA-256 hash-chained tamper-evident audit logs</li>
-                <li>Offline <code>sapphire verify-audit</code> compliance verification</li>
-                <li>Air-gapped VPC deployment &amp; custom rule onboarding</li>
-                <li>Dedicated support SLA &amp; security questionnaire assistance</li>
+                <li>Offline <code>sapphire verify-audit</code> compliance CLI</li>
+                <li>Air-gapped VPC deployment &amp; custom rule tuning</li>
+                <li>Dedicated SLA &amp; security review assistance</li>
               </ul>
               <a
-                class="btn btn-secondary"
-                href="mailto:dsouzadyn@gmail.com?subject=Sapphire%20Enterprise%20Pilot%20%26%20Licensing"
-                >Request Enterprise Pilot</a
+                class="btn btn-ghost"
+                href="mailto:dsouzadyn@gmail.com?subject=Sapphire%20Enterprise%2030-Day%20Pilot"
+                >Book 30-Day Pilot</a
               >
             </article>
           </div>
@@ -336,40 +453,78 @@
 
       <section id="faq" class="section">
         <div class="container">
-          <div class="section-header">
-            <h2>Frequently Asked Questions</h2>
+          <div class="section-head">
+            <div>
+              <span class="section-num">04 / Details</span>
+              <h2>Questions security teams ask first.</h2>
+            </div>
+            <p>
+              Need a custom security review or want to evaluate Enterprise features for 30 days?
+              Reach out directly at <a href="mailto:dsouzadyn@gmail.com">dsouzadyn@gmail.com</a>.
+            </p>
           </div>
 
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3>Does Sapphire send my MCP traffic or prompts anywhere?</h3>
+          <div class="faq-list">
+            <div class="faq-row">
+              <h3>Does Sapphire ever send prompts or payloads off-box?</h3>
               <p>
-                No. Sapphire runs 100% inside your own laptop, VPC, or Kubernetes cluster. Payloads
-                are inspected strictly in-memory, and matched secrets are never written to logs.
+                Never. Sapphire runs strictly inside your workstation, VPC, or Kubernetes cluster.
+                All DLP inspection happens in memory, and matched secret values are excluded from
+                JSON serialization so they can never leak into audit files or SIEM exports.
               </p>
-            </article>
-            <article class="faq-item">
-              <h3>How are paid licenses delivered and verified?</h3>
+            </div>
+            <div class="faq-row">
+              <h3>How does license verification work in air-gapped VPCs?</h3>
               <p>
-                Immediately after checkout, our billing service mints an Ed25519-signed
-                <code>SAPPHIRE_LICENSE_KEY</code> and emails it to you. Verification happens
-                offline inside the binary with zero phone-home requests.
+                Every license is a signed Ed25519 token (<code>SAPPHIRE.&lt;claims&gt;.&lt;sig&gt;</code>)
+                verified locally against the embedded public key. There is zero telemetry and zero
+                outbound phone-home traffic.
               </p>
-            </article>
-            <article class="faq-item">
-              <h3>What is your refund policy?</h3>
+            </div>
+            <div class="faq-row">
+              <h3>How can I verify the sub-50 µs latency claim myself?</h3>
               <p>
-                We offer a straightforward 14-day refund window on new subscriptions and you can
-                cancel anytime. See our <a href="refund.html">Refund Policy</a> for full details.
+                Clone the repo and run
+                <code>go test -bench=. -benchmem ./internal/infrastructure/dlp</code>. On Apple M4,
+                inbound scanning averages ~8.2 µs/op and outbound scanning with redaction averages
+                ~13.9 µs/op.
               </p>
-            </article>
-            <article class="faq-item">
-              <h3>Can we run a pilot before committing?</h3>
+            </div>
+            <div class="faq-row">
+              <h3>What is your refund and cancellation policy?</h3>
               <p>
-                Yes. Email <a href="mailto:dsouzadyn@gmail.com">dsouzadyn@gmail.com</a> to start a
-                free 30-day evaluation license for your security or platform engineering team.
+                New subscriptions include a 14-day money-back guarantee, and you can cancel anytime
+                before your next billing cycle. Read the full
+                <a href="refund.html">Refund Policy</a>.
               </p>
-            </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="closing-band">
+            <div>
+              <h2>Unblock MCP for your engineering org this week.</h2>
+              <p>
+                Run the 5-second local demo or start a free 30-day Enterprise pilot with hands-on
+                help wiring Sapphire in front of your first MCP servers.
+              </p>
+            </div>
+            <div class="closing-actions">
+              <a
+                class="btn btn-sapphire"
+                data-dodo-pro
+                href="mailto:dsouzadyn@gmail.com?subject=Sapphire%20Team%20%2F%20Pro%20License%20(%24199%2Fmo)"
+                >Get Team / Pro</a
+              >
+              <a
+                class="btn btn-inv-outline"
+                href="mailto:dsouzadyn@gmail.com?subject=Sapphire%2030-Day%20Security%20Pilot"
+                >Request Pilot</a
+              >
+            </div>
           </div>
         </div>
       </section>
